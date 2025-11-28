@@ -1,0 +1,32 @@
+@media screen and ( max-width: 745px){
+    .left-container {
+        flex: 70%;
+    }
+
+    .right-container {
+        flex: 30%;
+    }
+
+
+}
+
+@media screen and ( max-width: 745px) {
+    body {
+        flex-direction: column;
+    }
+
+    .left-container {
+        padding-top: 100px;
+        padding-bottom: 30px;
+    }
+
+    .right-container {
+        padding-top: 20px;
+    }
+
+    .main-register {
+        padding: 0 20px;
+    }
+
+
+}

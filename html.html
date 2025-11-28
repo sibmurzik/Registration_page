@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home works registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="styles/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/adaptive.css">
+</head>
+<body>
+<header class="logo">
+    <img alt="logo" src="assets/logo.png">
+</header>
+<section class="left-container">
+    <main class="main-register">
+        <section class="main-register__content">
+            <section class="main-register__title">
+                Get your free account
+            </section>
+            <section class="main-register__description">
+                Try homeWorks BUSINESS free for 15 days. Downgrade to Basic (Free Forever) anytime.
+            </section>
+            <section class="register-form">
+                <label class="register-form__label removable-label" for="full-name">Full Name</label>
+                <input class="register-form__input " id="full-name" name="full-name" type="text">
+                <label class="register-form__label" for="username">Your username</label>
+                <input class="register-form__input" id="username" name="username" type="text">
+                <label class="register-form__label removable-label" for="email">Email</label>
+                <input class="register-form__input" id="email" name="email" type="email">
+                <label class="register-form__label" for="password">Password</label>
+                <input class="register-form__input" id="password" name="password" type="password">
+                <label class="register-form__label removable-label" for="confirm-password">Repeat Password</label>
+                <input class="register-form__input" id="confirm-password" name="confirm-password" type="password">
+                <section class="register-form__checkbox removable-label" >
+                    <input id="is-agree" name="is-agree" type="checkbox">
+                    <label class="is-agree__label" for="is-agree">Agree to our Terms of Service and Privacy Statement </label>
+                </section>
+                <button class="btn" id="register-btn">Sign Up</button>
+                <a class="login-link" href="#">Already have an account?</a>
+            </section>
+
+        </section>
+    </main>
+</section>
+<section class="right-container">
+    <aside class="main-image">
+        <img alt="rocket on computer"  class="nested-main-img" src="assets/main_image.png">
+    </aside>
+</section>
+
+<article class="modal">
+    <section class="modal__content">
+        <section class="modal__description">
+            На вашу почту выслана ссылка, перейдите по ней, чтобы завершить регистрацию
+        </section>
+        <button class="btn" id="modal__button">OK</button>
+    </section>
+
+</article>
+
+<script src="scripts/script.js"> </script>
+
+</body>
+</html>
