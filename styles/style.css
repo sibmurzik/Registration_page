@@ -27,7 +27,7 @@ body {
 
 .left-container {
     flex: 50%;
-    background-color: #fffffb;
+    background-color: #d6d68b;
     overflow: hidden;
     padding-top: 196px;
     padding-bottom: 195px;
@@ -37,7 +37,7 @@ body {
 
 .right-container {
     flex: 50%;
-    background-color: #f8f8fa;
+    background-color: #b3b3e6;
     overflow: hidden;
     padding-top: 254px;
 }
