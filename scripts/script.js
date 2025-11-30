@@ -17,6 +17,9 @@ let userNameInput = "";
 let emailInput = "";
 let passwordInput = "";
 
+
+console.log ("This is update in branch dev-2");
+
 //1
 document.addEventListener('DOMContentLoaded', function () {
     fullName = document.getElementById('full-name');
