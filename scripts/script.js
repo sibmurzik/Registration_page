@@ -16,7 +16,7 @@ let fullNameInput = "";
 let userNameInput = "";
 let emailInput = "";
 let passwordInput = "";
-let passwordInput2 = "";
+
 
 console.log ("This is update in branch dev-2");
 
