@@ -19,6 +19,7 @@ let passwordInput = "";
 
 
 console.log ("This is update in branch dev-2");
+console.log ("This is update in branch main of other person");
 
 //1
 document.addEventListener('DOMContentLoaded', function () {
