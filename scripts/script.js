@@ -18,8 +18,8 @@ let emailInput = "";
 let passwordInput = "";
 
 
-console.log ("This is update in branch dev-2");
-console.log ("This is update in branch main of other person");
+console.log("This is update in branch dev-2");
+console.log("This is update in branch main of other person");
 
 //1
 document.addEventListener('DOMContentLoaded', function () {
@@ -37,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
     mainTitle = document.getElementsByClassName('main-register__title')[0];
 
     removableLabel = document.querySelectorAll('.removable-label');
-
 
 
     if (fullName && username && email && password && confirmPassword
@@ -114,53 +113,52 @@ function readStatus() {
 
 //
 function registration() {
-     if (!fullName || fullName.value.length < 2) {
-         alert ("Поле 'Full Name' должно быть заполнено' ")
-         return;
-     }
-     if (!username || username.value.length < 5) {
-         alert ("Поле 'username' должно быть заполнено или короче 5  символов' ")
-         return;
-     }
+    if (!fullName || fullName.value.length < 2) {
+        alert("Поле 'Full Name' должно быть заполнено' ")
+        return;
+    }
+    if (!username || username.value.length < 5) {
+        alert("Поле 'username' должно быть заполнено или короче 5  символов' ")
+        return;
+    }
     if (email) {
         let regExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         //console.log(email.value);
         if (!regExp.test(email.value)) {
-           alert( "'E-mail' должен быть в правильном формате");
-           email.value = "";
-           return;
+            alert("'E-mail' должен быть в правильном формате");
+            email.value = "";
+            return;
         }
-    }
-    else {
-        alert ("Поле 'email' должно быть заполнено")
+    } else {
+        alert("Поле 'email' должно быть заполнено")
         return;
     }
 
-     if (!password || !confirmPassword || password.value.length < 8 || confirmPassword.value.length < 8) {
-         alert ("Пароль должен содержать не менее 8 символов");
-         return;
+    if (!password || !confirmPassword || password.value.length < 8 || confirmPassword.value.length < 8) {
+        alert("Пароль должен содержать не менее 8 символов");
+        return;
 
-     }
+    }
 
-     if (password.value !== confirmPassword.value) {
-         alert ("Пароли не совпадают")
-         return;
-     }
+    if (password.value !== confirmPassword.value) {
+        alert("Пароли не совпадают")
+        return;
+    }
 
-     if (!isAgree.checked) {
-         alert( "Не подтверждено согласие 'Agree to our Terms of Service and Privacy Statement' " );
-         return;
-     }
+    if (!isAgree.checked) {
+        alert("Не подтверждено согласие 'Agree to our Terms of Service and Privacy Statement' ");
+        return;
+    }
 
-     //Saving user data
-     fullNameInput = fullName.value;
-     userNameInput = username.value;
-     emailInput = email.value;
-     passwordInput = password.value;
-     console.log(`Registration data: Full name - ${fullNameInput} , username - ${userNameInput} , email - ${emailInput} , password - ${passwordInput}`);
-     if (popup) {
-         popup.style.display = "flex";
-     }
+    //Saving user data
+    fullNameInput = fullName.value;
+    userNameInput = username.value;
+    emailInput = email.value;
+    passwordInput = password.value;
+    console.log(`Registration data: Full name - ${fullNameInput} , username - ${userNameInput} , email - ${emailInput} , password - ${passwordInput}`);
+    if (popup) {
+        popup.style.display = "flex";
+    }
 
 }
 
@@ -176,21 +174,21 @@ function loginPage() {
     registerBtn.style.marginTop = "60px";
     loginLink.remove();
 
-    removableLabel.forEach( item => item.style.display = "none");
+    removableLabel.forEach(item => item.style.display = "none");
 
     registerBtn.onclick = login;
 }
 
 function login() {
     if (username.value && password.value) {
-        if(userNameInput === username.value && passwordInput === password.value) {
-            alert (`Добро пожаловать, ${userNameInput}!`)
-        } else
-        {
+        if (userNameInput === username.value && passwordInput === password.value) {
+            alert(`Добро пожаловать, ${userNameInput}!`)
+        } else {
             alert("Неправильные учетные данные пользователя")
         }
-    }
-    else {
+    } else {
         alert("Данные не заполнены")
     }
 }
+
+console.log("В конце файла js добавьте вывод в консоль любого сообщения и сделайте push этих изменений в удаленную ветку mytask.")
