@@ -28,12 +28,17 @@
                 <label class="register-form__label removable-label" for="email">Email</label>
                 <input class="register-form__input" id="email" name="email" type="email">
                 <label class="register-form__label" for="password">Password</label>
-                <input class="register-form__input" id="password" name="password" type="password">
+                <div class="password_input">
+                    <input class="register-form__input" id="password" name="password" type="password">
+                </div>
                 <label class="register-form__label removable-label" for="confirm-password">Repeat Password</label>
-                <input class="register-form__input" id="confirm-password" name="confirm-password" type="password">
-                <section class="register-form__checkbox removable-label" >
+                <div class="password_input">
+                    <input class="register-form__input" id="confirm-password" name="confirm-password" type="text">
+                </div>
+                <section class="register-form__checkbox removable-label">
                     <input id="is-agree" name="is-agree" type="checkbox">
-                    <label class="is-agree__label" for="is-agree">Agree to our Terms of Service and Privacy Statement </label>
+                    <label class="is-agree__label" for="is-agree">Agree to our Terms of Service and Privacy
+                        Statement </label>
                 </section>
                 <button class="btn" id="register-btn">Sign Up</button>
                 <a class="login-link" href="#">Already have an account?</a>
@@ -44,7 +49,7 @@
 </section>
 <section class="right-container">
     <aside class="main-image">
-        <img alt="rocket on computer"  class="nested-main-img" src="assets/main_image.png">
+        <img alt="rocket on computer" class="nested-main-img" src="assets/main_image.png">
     </aside>
 </section>
 
@@ -58,7 +63,7 @@
 
 </article>
 
-<script src="scripts/script.js"> </script>
+<script src="scripts/script.js"></script>
 
 </body>
 </html>

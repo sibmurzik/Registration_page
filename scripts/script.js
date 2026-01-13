@@ -1,195 +1,223 @@
-let fullName = null;
-let username = null;
-let email = null;
-let password = null;
-let confirmPassword = null;
-let isAgree = null;
-let registerBtn = null;
-let loginLink = null;
-let popup = null;
-let modalButton = null;
-let mainTitle = null;
-let removableLabel = null;
 
-//User data
-let fullNameInput = "";
-let userNameInput = "";
-let emailInput = "";
-let passwordInput = "";
+    let fullName = null;
+    let username = null;
+    let email = null;
+    let password = null;
+    let confirmPassword = null;
+    let isAgree = null;
+    let registerBtn = null;
+    let loginLink = null;
+    let popup = null;
+    let modalButton = null;
+    let mainTitle = null;
+    let removableLabel = null;
 
 
-console.log ("This is update in branch dev-2");
+    let registerInputs =[];
+    let  password_inputs = null;
+
+
+//console.log ("This is update in branch dev-2");
 
 //1
-document.addEventListener('DOMContentLoaded', function () {
-    fullName = document.getElementById('full-name');
-    username = document.getElementById('username');
-    email = document.getElementById('email');
-    password = document.getElementById('password');
-    confirmPassword = document.getElementById('confirm-password');
-    isAgree = document.getElementById('is-agree');
-    registerBtn = document.getElementById('register-btn');
-    loginLink = document.getElementsByClassName('login-link')[0];
-    popup = document.getElementsByClassName('modal')[0]
+    document.addEventListener('DOMContentLoaded', function () {
+        fullName = document.getElementById('full-name');
+        username = document.getElementById('username');
+        email = document.getElementById('email');
+        password = document.getElementById('password');
+        confirmPassword = document.getElementById('confirm-password');
+        isAgree = document.getElementById('is-agree');
+        registerBtn = document.getElementById('register-btn');
+        loginLink = document.getElementsByClassName('login-link')[0];
+        popup = document.getElementsByClassName('modal')[0]
 
-    modalButton = document.getElementById('modal__button')
-    mainTitle = document.getElementsByClassName('main-register__title')[0];
-
-    removableLabel = document.querySelectorAll('.removable-label');
-
+        modalButton = document.getElementById('modal__button')
+        mainTitle = document.getElementsByClassName('main-register__title')[0];
+        password_inputs = document.querySelectorAll('.password_input');
 
 
-    if (fullName && username && email && password && confirmPassword
-        && isAgree && registerBtn && loginLink && popup && modalButton && mainTitle && removableLabel) {
-        console.log('Страница готова!');
-    }
+        if(password_inputs){
+            password_inputs.forEach(function (element) {
+                element.addEventListener("click", function (event) {
 
-    //Form's fields validation
-
-    fullName.onkeydown = fullNameValidation;
-    username.onkeydown = usernameValidation;
-    email.onkeydown = jumpToNextField;
-    password.onkeydown = jumpToNextField;
-    confirmPassword.onkeydown = jumpToNextField;
-    isAgree.onchange = readStatus;
-
-    //5  Sign Up pressing
-    registerBtn.onclick = registration;
-
-    // Show login page
-    modalButton.addEventListener("click", loginPage);
-    loginLink.addEventListener("click", loginPage);
-
-
-});
-
-//2
-function fullNameValidation(event) {
-    let regExp = /[?.,<>:;\[\]}{\d]/;
-    if (regExp.test(event.key)) {
-        alert("Вы не можете использовать цифры и знаки препинания");
-        return false;
-    }
-    if (event.key === 'Enter' && username) {
-        username.focus();
-        //console.log(this.value);
-    }
-}
-
-//3
-function usernameValidation(event) {
-    if (event.key === ',' || event.key === '.') {
-        alert("Вы не можете использовать точку или запятую");
-        return false;
-    }
-    if (event.key === 'Enter' && email) {
-        email.focus();
-        //console.log(this.value);
-    }
-}
-
-function jumpToNextField(event) {
-    if (event.key === 'Enter' && password && confirmPassword && isAgree) {
-        console.log(this.id);
-        switch (this.id) {
-            case 'email':
-                password.focus();
-                break;
-            case  'password':
-                confirmPassword.focus();
-                break;
-            case  'confirm-password':
-                isAgree.focus();
-                break;
+                    if(event.offsetX > event.target.getBoundingClientRect().width-30){
+                        if (event.target.children[0].type==='text') {
+                            event.target.children[0].type ='password';
+                        }else {
+                            event.target.children[0].type ='text';
+                        }
+                    }
+                })
+            })
         }
-        //console.log(this.value);
-    }
-}
 
-//4
-function readStatus() {
-    console.log(this.checked ? "Согласен" : "Не согласен");
-}
 
+
+
+
+        removableLabel = document.querySelectorAll('.removable-label');
+        registerInputs =[fullName, username, email, password, confirmPassword];
+
+
+
+        if (fullName && username && email && password && confirmPassword
+            && isAgree && registerBtn && loginLink && popup && modalButton && mainTitle && removableLabel && password_inputs) {
+            console.log('Страница готова!');
+        }
+
+
+        registerBtn.onclick = registration;
+
+//         // Show login page
+         modalButton.addEventListener("click", loginPage);
+        loginLink.addEventListener("click", loginPage);
 //
-function registration() {
-     if (!fullName || fullName.value.length < 2) {
-         alert ("Поле 'Full Name' должно быть заполнено' ")
-         return;
-     }
-     if (!username || username.value.length < 5) {
-         alert ("Поле 'username' должно быть заполнено или короче 5  символов' ")
-         return;
-     }
-    if (email) {
-        let regExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        //console.log(email.value);
-        if (!regExp.test(email.value)) {
-           alert( "'E-mail' должен быть в правильном формате");
-           email.value = "";
-           return;
+//
+     });
+
+
+    const validationInfo = {
+        'full-name':
+            {
+                "errorMsg" : 'Full Name может содержать только буквы и пробел',
+                "regEx" : new RegExp("^[a-zA-ZА-Яа-я]+\\s+[a-zA-ZА-Яа-я]+$"),
+                "value": ""
+            },
+        'username': {
+            "errorMsg" : 'Должно быть не менее 5 символов. Только буквы, цифры, символ подчеркивания и тире',
+            "regEx": new RegExp("^[a-zA-Zа-яА-Я0-9_-]{5,}$"),
+            "value": ""
+        },
+        'email': {
+            "errorMsg": 'Заполните правильно E-mail',
+            "regEx": new RegExp("^[^\s@]+@[^\s@]+\.[^\s@]+$"),
+            "value": ""
+        },
+        'password': {
+            "errorMsg": 'Должно быть минимум 8 символов среди которых хотя бы одна цифра, спецсимвол и заглавная буква',
+            "regEx": new RegExp("^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\\W).{8,}$"),
+            "value": ""
+
+        },
+
+        'confirm-password': {
+            "errorMsg": 'Пароли должны совпадать',
+            "regEx": new RegExp ("^(?=.*\\d)(?=.*[a-z])(?=.*[A-Z])(?=.*\\W).{8,}$"),
+            "value": ""
         }
-    }
-    else {
-        alert ("Поле 'email' должно быть заполнено")
-        return;
+
+
     }
 
-     if (!password || !confirmPassword || password.value.length < 8 || confirmPassword.value.length < 8) {
-         alert ("Пароль должен содержать не менее 8 символов");
-         return;
 
-     }
 
-     if (password.value !== confirmPassword.value) {
-         alert ("Пароли не совпадают")
-         return;
-     }
 
-     if (!isAgree.checked) {
-         alert( "Не подтверждено согласие 'Agree to our Terms of Service and Privacy Statement' " );
-         return;
-     }
 
-     //Saving user data
-     fullNameInput = fullName.value;
-     userNameInput = username.value;
-     emailInput = email.value;
-     passwordInput = password.value;
-     console.log(`Registration data: Full name - ${fullNameInput} , username - ${userNameInput} , email - ${emailInput} , password - ${passwordInput}`);
-     if (popup) {
-         popup.style.display = "flex";
-     }
 
-}
+    function falseValidationAction (element) {
+        element.style.border ='1px solid red';
+        element.labels[0].setAttribute('data-after', validationInfo[element.name].errorMsg);
+        //console.log("false", element.name);
+
+
+    }
+
+    function successValidationAction (element) {
+        element.style.border = 'none';
+        element.style.borderBottom = '1px solid #c6c6c4';
+        element.labels[0].setAttribute('data-after', '');
+        validationInfo[element.name].value = element.value;
+    }
+
+
+
+
+    function registration() {
+        let hasError = false;
+
+
+        registerInputs.forEach(input => {
+            if(validationInfo[input.name].regEx.test(input.value)) {
+                successValidationAction(input);
+            }else {
+                hasError = true;
+                falseValidationAction(input);
+            }
+        })
+
+        console.log(validationInfo)
+
+        if(validationInfo.password.value !== validationInfo["confirm-password"].value) {
+            hasError = true;
+            falseValidationAction(confirmPassword);
+        }
+
+
+        if (!isAgree.checked) {
+            isAgree.labels[0].setAttribute('data-after', 'Подтвердите свое согласие');
+          //  alert("Не подтверждено согласие 'Agree to our Terms of Service and Privacy Statement' ");
+            hasError = true;
+        }else{
+            isAgree.labels[0].setAttribute('data-after', '');
+        }
+
+        //Saving user data
+        if (!hasError) {
+            let userData = {
+                fullName : validationInfo["full-name"].value,
+                username : validationInfo["username"].value,
+                email : validationInfo["email"].value,
+                password : validationInfo["password"].value,
+            }
+
+            let clients=[];
+            let clientsString =localStorage.getItem('clients');
+            if (clientsString) {
+                clients = JSON.parse(clientsString);
+            }
+            clients.push(userData);
+            localStorage.setItem('clients', JSON.stringify(clients));
+            console.log(localStorage)
+
+            console.log(`Registration data: Full name - ${userData.fullName} , username - ${userData.username} , email - ${userData.email} , password - ${userData.password}`);
+            if (popup) {
+                popup.style.display = "flex";
+            }
+
+        }
+
+
+
+    }
 
 
 //6
-function loginPage() {
-    popup.style.display = "none";
-    mainTitle.innerHTML = "Log in to the system";
-    fullName.remove();
-    email.remove();
-    confirmPassword.remove();
-    registerBtn.innerText = "Sign In"
-    registerBtn.style.marginTop = "60px";
-    loginLink.remove();
+    function loginPage() {
 
-    removableLabel.forEach( item => item.style.display = "none");
+        popup.style.display = "none";
+        mainTitle.innerHTML = "Log in to the system";
+        fullName.remove();
+        email.remove();
+        confirmPassword.remove();
+        password_inputs[1].remove();
+        registerBtn.innerText = "Sign In"
+        registerBtn.style.marginTop = "60px";
+        loginLink.innerText = "Registration";
 
-    registerBtn.onclick = login;
-}
+        removableLabel.forEach(item => item.style.display = "none");
 
-function login() {
-    if (username.value && password.value) {
-        if(userNameInput === username.value && passwordInput === password.value) {
-            alert (`Добро пожаловать, ${userNameInput}!`)
-        } else
-        {
-            alert("Неправильные учетные данные пользователя")
+        registerBtn.onclick = login;
+    }
+
+    function login() {
+        if (username.value && password.value) {
+            if (userNameInput === username.value && passwordInput === password.value) {
+                alert(`Добро пожаловать, ${userNameInput}!`)
+            } else {
+                alert("Неправильные учетные данные пользователя")
+            }
+        } else {
+            alert("Данные не заполнены")
         }
     }
-    else {
-        alert("Данные не заполнены")
-    }
-}
+

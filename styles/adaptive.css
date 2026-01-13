@@ -1,14 +1,11 @@
-@media screen and ( max-width: 745px){
-    .left-container {
-        flex: 70%;
+@media screen and ( max-width: 950px){
+    .main-register {
+        padding: 0 5%;
     }
-
-    .right-container {
-        flex: 30%;
-    }
-
 
 }
+
+
 
 @media screen and ( max-width: 745px) {
     body {
@@ -18,15 +15,14 @@
     .left-container {
         padding-top: 100px;
         padding-bottom: 30px;
+        justify-content: center;
+        align-items: center;
     }
 
     .right-container {
         padding-top: 20px;
     }
 
-    .main-register {
-        padding: 0 20px;
-    }
 
 
 }
