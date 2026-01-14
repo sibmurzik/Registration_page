@@ -16,6 +16,8 @@
     let registerInputs =[];
     let  password_inputs = null;
 
+    let currentUser = null;
+
 
 //console.log ("This is update in branch dev-2");
 
@@ -110,10 +112,6 @@
     }
 
 
-
-
-
-
     function falseValidationAction (element) {
         element.style.border ='1px solid red';
         element.labels[0].setAttribute('data-after', validationInfo[element.name].errorMsg);
@@ -145,7 +143,7 @@
             }
         })
 
-        console.log(validationInfo)
+        //console.log(validationInfo)
 
         if(validationInfo.password.value !== validationInfo["confirm-password"].value) {
             hasError = true;
@@ -174,10 +172,15 @@
             let clientsString =localStorage.getItem('clients');
             if (clientsString) {
                 clients = JSON.parse(clientsString);
+                if (clients.some(user => user.username === userData.username)) {
+                    alert("Username already exists!");
+                    return;
+
+                }
             }
             clients.push(userData);
             localStorage.setItem('clients', JSON.stringify(clients));
-            console.log(localStorage)
+            //console.log(localStorage)
 
             console.log(`Registration data: Full name - ${userData.fullName} , username - ${userData.username} , email - ${userData.email} , password - ${userData.password}`);
             if (popup) {
@@ -203,6 +206,9 @@
         registerBtn.innerText = "Sign In"
         registerBtn.style.marginTop = "60px";
         loginLink.innerText = "Registration";
+        loginLink.addEventListener("click", function (event) {
+            location.reload()
+        });
 
         removableLabel.forEach(item => item.style.display = "none");
 
@@ -210,14 +216,72 @@
     }
 
     function login() {
-        if (username.value && password.value) {
-            if (userNameInput === username.value && passwordInput === password.value) {
-                alert(`Добро пожаловать, ${userNameInput}!`)
-            } else {
-                alert("Неправильные учетные данные пользователя")
-            }
+        let hasError = false;
+        let authorized = false;
+        let wrongPassword = false;
+
+
+        if(!username.value) {
+            hasError = true;
+            falseValidationAction(username);
         } else {
-            alert("Данные не заполнены")
+            successValidationAction(username);
         }
+
+        if(!password.value) {
+            hasError = true;
+            falseValidationAction(password);
+        }else {
+            successValidationAction(password);
+        }
+        if(!hasError) {
+            JSON.parse(localStorage.getItem('clients')).forEach((item) => {
+                if (item.username === username.value && item.password === password.value) {
+                    authorized = true;
+                    currentUser = item;
+                    //console.log(item.username, item.password, "authorized");
+                }else if (item.username === username.value && item.password !== password.value) {
+                    wrongPassword = true;
+                }
+
+            })
+
+        }
+        if(!authorized) {
+            username.style.border ='1px solid red';
+            username.labels[0].setAttribute('data-after',
+                "Такой пользователь не зарегистрирован");
+        }
+
+        if (wrongPassword) {
+            username.style.border = 'none';
+            username.style.borderBottom = '1px solid #c6c6c4';
+            username.labels[0].setAttribute('data-after', "");
+            password.style.border ='1px solid red';
+            password.labels[0].setAttribute('data-after',
+                "Неверный пароль");
+        }
+
+        if (!hasError && authorized) {
+            myAccount( currentUser);
+        }
+
+
+    }
+
+    function myAccount( user  ) {
+        console.log("myAccount");
+        mainTitle.innerHTML = "Welcome the system " + user.fullName + "!";
+        registerBtn.innerText = "Exit";
+        registerBtn.onclick = function () {
+            location.reload()
+        }
+        username.labels[0].remove();
+        username.remove();
+        password.labels[0].remove();
+        password.remove();
+        password_inputs[0].remove();
+        loginLink.remove();
+
     }
 
