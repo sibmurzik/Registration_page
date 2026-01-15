@@ -81,7 +81,7 @@
     const validationInfo = {
         'full-name':
             {
-                "errorMsg" : 'Full Name может содержать только буквы и пробел',
+                "errorMsg" : 'Два слова с любой комбинацией русских и английских букв разделенные пробелом',
                 "regEx" : new RegExp("^[a-zA-ZА-Яа-я]+\\s+[a-zA-ZА-Яа-я]+$"),
                 "value": ""
             },
@@ -91,8 +91,8 @@
             "value": ""
         },
         'email': {
-            "errorMsg": 'Заполните правильно E-mail',
-            "regEx": new RegExp("^[^\s@]+@[^\s@]+\.[^\s@]+$"),
+            "errorMsg": 'Формат E-mail (латинские буквы и цифры)@(латинские буквы).(2-3 латинские буквы)',
+            "regEx": new RegExp("^[a-z0-9]+@[a-z]+\\.[a-z]{2,3}$"),
             "value": ""
         },
         'password': {
@@ -199,6 +199,8 @@
 
         popup.style.display = "none";
         mainTitle.innerHTML = "Log in to the system";
+        successValidationAction(username);
+        successValidationAction(password);
         fullName.remove();
         email.remove();
         confirmPassword.remove();

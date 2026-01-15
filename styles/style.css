@@ -17,29 +17,38 @@
 }
 
 body {
-    display: flex;
-    position: relative;
+
+
     font-family: 'Nunito', sans-serif;
     font-weight: bold;
-    height: 100%;
+    display: flex;
+    min-height: 100vh;
+    overflow: auto;
+    position: relative;
+
 
 }
+
+
 
 .left-container {
     flex: 50%;
     background-color: #d6d68b;
-    overflow: hidden;
     padding-top: 196px;
     padding-bottom: 195px;
     display: flex;
     justify-content: right;
+    min-height: 100%;
+
+
 }
 
 .right-container {
     flex: 50%;
     background-color: #b3b3e6;
-    overflow: hidden;
     padding-top: 254px;
+    min-height: 100%;
+
 }
 
 .logo {
